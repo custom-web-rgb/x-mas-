@@ -1,0 +1,316 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #cdbfae url("image3.jpg") center / cover no-repeat fixed;
+  font-family: 'Poppins', sans-serif;
+  color: #4a2a12;
+}
+
+#open { position: absolute; opacity: 0; }
+
+/* ---------- Falling snow ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 2px, transparent 3px),
+    radial-gradient(circle, #ffffffbb 1.5px, transparent 2.5px);
+  background-size: 160px 180px, 100px 120px;
+  animation: fall 10s linear infinite;
+}
+
+@keyframes fall {
+  to { background-position: 0 360px, 0 360px; }
+}
+
+.scene {
+  position: relative;
+  width: 360px;
+  height: 560px;
+}
+
+/* =============== ROLLED SCROLL =============== */
+.roll {
+  position: absolute;
+  inset: 0;
+  transition: opacity .5s ease .3s, transform .6s ease, visibility 0s;
+}
+
+.tube {
+  position: absolute;
+  top: 215px;
+  left: -50px;
+  width: 460px;
+  height: 100px;
+  border-radius: 16px 40px 40px 16px;
+  transform: rotate(-48deg);
+  background:
+    repeating-linear-gradient(90deg, #0000 0 3px, #7a522a14 3px 4px),
+    repeating-linear-gradient(0deg,  #0000 0 3px, #7a522a14 3px 4px),
+    linear-gradient(#b8956a, #f0dcb9 30%, #dcc096 65%, #8f6a42);
+  box-shadow: 18px 22px 30px rgba(50,30,10,.45);
+}
+
+/* torn gold edge of the paper */
+.tube::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 30px;
+  top: 68px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #a9803f 0 14px, #d8b877 14px 19px);
+}
+
+/* rolled end */
+.end {
+  position: absolute;
+  left: -14px;
+  top: 0;
+  width: 36px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid #b4894d;
+  background: repeating-radial-gradient(ellipse, #3a2210 0 4px, #8a6438 4px 7px);
+}
+
+/* wax seal */
+.wax {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%;
+  background: radial-gradient(circle at 35% 30%, #b0503a, #7a2418 55%, #4d120b);
+  box-shadow: 0 4px 8px #0007;
+}
+
+.wax b {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #c9785c;
+  color: #f0cf8e;
+  font-size: 24px;
+}
+
+.tube .wax { left: 155px; top: 16px; z-index: 1; }
+
+/* twine knot (the button) */
+.knot {
+  position: absolute;
+  left: 205px;
+  top: -8px;
+  width: 80px;
+  height: 116px;
+  z-index: 3;
+  cursor: pointer;
+}
+
+/* strings wrapped around the roll */
+.knot::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 31px;
+  width: 18px;
+  background: linear-gradient(90deg,
+    #8b6a43 0 5px, #0000 5px 7px, #a58359 7px 11px, #0000 11px 13px, #7d5d39 13px);
+}
+
+.tie {
+  position: absolute;
+  top: 46px;
+  left: 28px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, #b39066 0 3px, #7d5d39 3px 6px);
+  box-shadow: 0 2px 5px #0008;
+  animation: pulse 1.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { outline: 3px solid #fff6d8; outline-offset: 0; }
+  to   { outline: 3px solid #fff6d800; outline-offset: 16px; }
+}
+
+.loop {
+  position: absolute;
+  top: 46px;
+  width: 42px;
+  height: 22px;
+  border: 4px solid #8b6a43;
+  border-radius: 50%;
+}
+
+.loop.one { left: -6px; transform: rotate(28deg); }
+.loop.two { right: -6px; transform: rotate(-28deg); }
+.knot:hover .tie { transform: scale(1.2); }
+
+/* dried flowers */
+.flowers {
+  position: absolute;
+  left: 250px;
+  top: 40px;
+  z-index: 2;
+}
+
+.flowers i {
+  position: absolute;
+  width: 80px;
+  height: 2px;
+  background: #8a7148;
+  transform-origin: left;
+}
+
+.flowers i::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: -12px -8px 0 -2px #f3e7d0, -10px 8px 0 -2px #fffaf0, -22px 3px 0 -3px #e9d9bb;
+}
+
+.flowers i:nth-child(1) { transform: rotate(-40deg); width: 65px; }
+.flowers i:nth-child(2) { transform: rotate(-24deg); width: 90px; }
+.flowers i:nth-child(3) { transform: rotate(-10deg); width: 75px; }
+.flowers i:nth-child(4) { transform: rotate(-55deg); width: 50px; }
+.flowers i:nth-child(5) { transform: rotate(3deg);  width: 60px; }
+
+/* paper tag */
+.tag {
+  position: absolute;
+  left: 235px;
+  top: 80px;
+  z-index: 4;
+  width: 46px;
+  height: 76px;
+  padding-top: 20px;
+  text-align: center;
+  font: 400 38px cursive;
+  background: #e8d0a8;
+  clip-path: polygon(30% 0, 70% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+  transform: rotate(48deg);
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 8px 20px;
+  border-radius: 30px;
+  background: #fff8eacc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =============== OPEN LETTER =============== */
+.letter {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .3s ease, visibility 0s .9s;
+}
+
+.paper {
+  position: absolute;
+  inset: 16px 14px;
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path .9s ease;
+  filter: drop-shadow(0 12px 18px rgba(50,30,10,.45));
+}
+
+.content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #fbeac4 45%, #e9c78d 75%, #a86c32);
+  box-shadow: inset 0 0 18px #6b3a14;
+  /* torn edges */
+  clip-path: polygon(0 0, 30% 1%, 55% 0, 80% 1%, 100% 0, 98% 20%, 100% 38%,
+    98.5% 60%, 100% 80%, 98% 100%, 70% 99%, 45% 100%, 20% 99%, 0 100%,
+    2% 78%, 0 55%, 1.5% 35%, 0 18%);
+}
+
+.flourish { font-size: 22px; color: #7a4a20; }
+.dear { font: 400 24px 'Great Vibes', cursive; }
+h1 { font: 400 46px 'Great Vibes', cursive; color: #7a2418; }
+.wish { font-size: 13px; line-height: 1.7; }
+.sign { font: 400 27px/1.1 'Great Vibes', cursive; }
+
+.close {
+  padding: 5px 16px;
+  border: 1px solid #7a4a20;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* rolled rods at top and bottom */
+.rod {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  z-index: 2;
+  border-radius: 15px;
+  background: linear-gradient(#8f6a42, #f3ddb2 40%, #c29a64 70%, #6f4b27);
+  box-shadow: 0 5px 8px #0005;
+  transition: transform .9s ease;
+}
+
+.rod.top    { top: 0;    transform: translateY(265px); }
+.rod.bottom { bottom: 0; transform: translateY(-265px); }
+
+.seal {
+  right: 20px;
+  bottom: 6px;
+  z-index: 3;
+}
+
+/* =============== WHEN THE KNOT IS TOUCHED =============== */
+#open:checked ~ .scene .roll {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.8);
+  transition: opacity .4s ease, transform .4s ease, visibility 0s .4s;
+}
+
+#open:checked ~ .scene .letter {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .3s ease .3s;
+}
+
+#open:checked ~ .scene .paper { clip-path: inset(-10% -10% -10% -10%); transition-delay: .4s; }
+#open:checked ~ .scene .rod   { transform: translateY(0); transition-delay: .4s; }
+
+#open:focus-visible ~ .scene .knot { outline: 3px solid #7a2418; }
+
+/* short or narrow screens */
+@media (max-height: 600px), (max-width: 420px) {
+  .scene { zoom: .85; }
+}
